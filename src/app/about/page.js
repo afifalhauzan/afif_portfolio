@@ -102,13 +102,13 @@ export default function Home() {
                                 </div>
                                 <div>
                                     <div className="max-w-lg justify-normal mx-auto md:mx-0 md:text-left mb-6 md:mb-0 p-6 bg-slate-100 dark:bg-gray-800 rounded-lg shadow-md shadow-slate-200 dark:shadow-lg">
-                                        <h2 className="text-2xl font-bold text-slate-700 dark:text-white mb-1">Afiif Al Hauzaan Alfian</h2>
-                                        <h2 className="text-lg italic text-slate-600 dark:text-slate-300 mb-4">/pip/</h2>
+                                        <h2 className="text-2xl font-bold text-slate-700 dark:text-white mb-0">Afiif Al Hauzaan Alfian</h2>
+                                        <h2 className="text-lg italic text-slate-600 dark:text-slate-300 mb-3">/pip/</h2>
                                         <h2 className="text-md text-slate-700 dark:text-white text-justify">
-                                            I've been exploring the intersection of visual design and technology for the past four years.
+                                            I've been exploring the intersection of visual design and technology since 2020.
                                         </h2>
-                                        <h2 className="text-md text-slate-700 dark:text-white text-justify">
-                                            My works blends creative multimedia edge to build engaging digital products. From designing for 16,000+ users to building local classroom tools, I create functional products that are accessible and visually good.
+                                        <h2 className="text-md text-slate-700 dark:text-white text-justify mt-2.5">
+                                            My work blends multimedia creativity with engineering to build engaging digital products. Along the way, I've designed a dashboard for <strong className="font-bold">16,000+ students</strong>, led an AI job-scam checker to the <strong className="font-bold">GEMASTIK top 20</strong>, and taught programming in real classrooms.
                                         </h2>
                                     </div>
                                 </div>

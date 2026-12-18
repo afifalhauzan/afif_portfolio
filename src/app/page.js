@@ -115,10 +115,13 @@ export default function Home() {
                   initial="hidden"
                   animate="visible"
                   variants={fadeInUp}
-                  className="mt-8 flex flex-col gap-2 items-start w-full"
+                  className="mt-8 flex flex-col gap-2 md:gap-0 md:space-x-0 items-start w-full"
                 >
                   <p className="text-base md:text-lg text-justify w-full text-slate-700 dark:text-bluetextdefault">
-                    With a background in IT Education, I build functional, user-centric interfaces that prioritize clarity and usability. Experienced in building and deploying responsive web products, I work across the stack using <strong className="font-bold">Next.js, React, and Laravel</strong> to create functional digital experiences
+                    I design interfaces in <strong className="font-bold">Figma</strong> and build them end to end with <strong className="font-bold">Next.js, React, TypeScript, and Laravel</strong>.
+                  </p>
+                  <p className="text-base md:text-lg text-justify w-full text-slate-700 dark:text-bluetextdefault">
+                    As an IT Education student, I care about products that are clear, accessible, and easy to learn from
                     <BsStars className="inline ml-[6px] mb-[3px]" aria-hidden="true" />
                   </p>
                 </m.div>
