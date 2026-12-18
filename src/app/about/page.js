@@ -550,14 +550,14 @@ export default function Home() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col md:flex-row justify-between space-y-2 md:space-y-0 md:space-x-12">
+                            <div className="flex flex-col space-y-2 md:space-y-2">
                                 <div>
-                                    <div className="flex max-w-md h-full justify-center text-center items-center mx-auto mb-0 md:mx-0 p-6 md:p-4">
+                                    <div className="flex max-w-md h-full justify-center text-center items-center mx-auto mb-0 p-6 md:p-2">
                                         <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">Tech Stack</h2>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-2 md:flex md:space-x-4">
-                                    <div className="flex w-10/12 flex-col items-center justify-center text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                <div className="grid grid-cols-2 md:grid-cols-6 md:gap-4">
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -565,7 +565,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">React</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.2s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -573,7 +573,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">TypeScript</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.4s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -581,7 +581,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">Tailwind</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.8s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -589,7 +589,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">Next.js</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '1.2s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -597,7 +597,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">Laravel</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '1.6s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -616,17 +616,17 @@ export default function Home() {
                             variants={fadeInUpV2}
                             className=""
                         >
-                            <div className="flex flex-col md:flex-row justify-between mt-4 md:mt-6 md:space-y-0 md:space-x-12">
+                            <div className="flex flex-col mt-4 md:mt-10 md:space-y-2">
                                 {/* Visual Stack */}
-                                <div className="order-1 md:order-2">
-                                    <div className="flex max-w-md h-full justify-center text-center items-center mx-auto mb-4 md:mx-0 p-6 md:p-4">
+                                <div>
+                                    <div className="flex max-w-md h-full justify-center text-center items-center mx-auto mb-4 md:mb-0 p-6 md:p-2">
                                         <h2 className="text-2xl font-semibold text-slate-800 dark:text-white">Visual Stack</h2>
                                     </div>
                                 </div>
 
                                 {/* Icons */}
-                                <div className="grid grid-cols-2 md:flex md:space-x-4 order-2 md:order-1">
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-0 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                <div className="grid grid-cols-2 md:grid-cols-4 md:gap-4">
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-0 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '1.6s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2 px-1">
@@ -640,7 +640,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-800 dark:text-gray-200">Figma</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-0 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-0 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '1.2s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -648,7 +648,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-800 dark:text-gray-200">Illustrator</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-4 md:my-0 md:mx-0 md:text-left md:mb-0 p-4 py-10 md:py-4 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-4 md:my-0 md:mx-0 md:text-left md:mb-0 p-4 py-10 md:py-4 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.8s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
@@ -656,7 +656,7 @@ export default function Home() {
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-center text-slate-800 dark:text-gray-200">Premiere Pro</h2>
                                     </div>
-                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-4 md:my-0 md:mx-0 md:text-left md:mb-0 p-4 py-10 md:py-4 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                    <div className="flex w-10/12 md:w-full flex-col items-center justify-center max-w-md text-center mx-auto my-4 md:my-0 md:mx-0 md:text-left md:mb-0 p-4 py-10 md:py-4 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.4s' }}
                                     >
                                         <div className="flex justify-center items-center w-full mb-2">
