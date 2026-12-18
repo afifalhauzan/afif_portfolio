@@ -162,6 +162,9 @@ const CategorySelector = () => {
                         >
                             <FaArrowLeftLong />
                             <a>Back to Project</a>
+                            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-xs font-sans font-semibold leading-none text-slate-500 dark:text-gray-400 border border-slate-300 dark:border-gray-600 rounded-md">
+                                esc
+                            </kbd>
                         </div>
                         <h3 className="text-3xl text-slate-800 dark:text-white font-bold mb-3">
                             {activeProject.title}
