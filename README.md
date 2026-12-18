@@ -18,13 +18,15 @@ The contact form needs the variables in `.env` (mail + reCAPTCHA keys); the rest
 ```
 src/app/
   page.js                     Home (intro, resume button)
-  about/page.js               About: experiences carousel, tech/visual stack, interests
+  about/page.js               About: experiences, tech/visual stack, interests
   projects/page.js            Projects page shell (title, contact link, socials)
   projects/1/page.js          Single "story" page (only one exists)
   contact/page.js             Contact form -> api/email (nodemailer) + api/captcha
   projectData.js              ALL project cards, grouped by category  <-- edit this to add projects
+  experienceData.js           About-page experiences, in display order <-- edit this to add roles
   components/
     CategorySelector.js       Category tabs, masonry card grid, slide-in detail panel
+    ExperienceCard.js         One experience: text + auto-advancing photo carousel
     Navbar.js, Socials.js     Shared header and social links
   swipeTransition.js          Page transition overlay
 public/                       Card images (*.png/jpg) and public/videos/*.mp4
@@ -54,8 +56,25 @@ public/                       Card images (*.png/jpg) and public/videos/*.mp4
 }
 ```
 
-Categories are the keys of `projectData` and the tabs follow their order: `Websites`, `UI/UX`, `Learning Media`, `Graphic Design`, `Videography`.
+Categories are the keys of `projectData` and the tabs follow their order: `Websites`, `UI/UX`, `Graphic Design`, `Videography`, `Learning Media`.
 Adding a new key adds a new tab. A category with an empty array shows a "Coming soon" placeholder.
 A card without `image` (and without `video`) shows a gradient placeholder until the image is added.
 
-Card order follows array order. Run `npm run build` before pushing to catch typos in the data file.
+Card order follows array order. Run `npm run build` before pushing to catch typos in the data file
+(stop `npm run dev` first: both write to `.next/`).
+
+## Adding an experience
+
+Add an object to `src/app/experienceData.js` (array order = display order):
+
+```js
+{
+    org: "Optiik Photography & Design",
+    role: "Vice Head of ...",
+    period: "2025–2026",
+    description: "One or two sentences.",
+    images: [{ src: "/optiik1.jpg", width: 280, height: 280 }],  // 2+ images = carousel
+    interval: 4000,   // ms between slides
+    delay: 1000,      // ms before the first slide, to stagger cards
+},
+```
