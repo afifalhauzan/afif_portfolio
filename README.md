@@ -11,7 +11,16 @@ npm run dev     # http://localhost:3000
 npm run build   # production build check before pushing
 ```
 
-The contact form needs the variables in `.env` (mail + reCAPTCHA keys); the rest of the site works without them.
+The contact form needs these in `.env` (and in Vercel); the rest of the site works without them:
+
+| Variable | What |
+|---|---|
+| `MY_EMAIL`, `MY_PASSWORD` | Gmail account + app password that sends the message to itself |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA Enterprise site key (score-based, no checkbox); its domains must include the site and `localhost` |
+| `RECAPTCHA_PROJECT_ID` | Google Cloud **project ID** that owns that site key (not the site key, not the project number) |
+| `RECAPTCHA_API_KEY` | API key in the same project, API restriction = reCAPTCHA Enterprise API, application restriction = None (server-side calls send no referrer) |
+
+`/api/email` rejects a message unless the token is valid, its action is `CONTACT` and the score is >= 0.5; the reason is logged server-side (`reCAPTCHA rejected: ...`).
 
 ## Structure
 
@@ -21,7 +30,7 @@ src/app/
   about/page.js               About: experiences, tech/visual stack, interests
   projects/page.js            Projects page shell (title, contact link, socials)
   projects/1/page.js          Single "story" page (only one exists)
-  contact/page.js             Contact form -> api/email (nodemailer) + api/captcha
+  contact/page.js             Contact form -> api/email (reCAPTCHA Enterprise check, then nodemailer)
   projectData.js              ALL project cards, grouped by category  <-- edit this to add projects
   experienceData.js           About-page experiences, in display order <-- edit this to add roles
   components/
