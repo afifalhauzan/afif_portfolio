@@ -179,34 +179,6 @@ export const projectData = {
             tags: ["SDGs 3", "UI/UX"]
         },
     ],
-    "Learning Media": [
-        {
-            id: 32,
-            title: "Harmoni Sosial",
-            image: "/video-harmoni-sosial.webp",
-            description: "Google Sites learning media on social harmony for Phase F sociology students, combining an animated video, an e-book, and Quizizz assessments, designed with the ADDIE model. 1st place at Sociotopia 1.0 (Universitas Negeri Padang).",
-            isFeatured: true,
-            tags: ["Google Sites", "Animation", "ADDIE"],
-            website: "https://sites.google.com/student.ub.ac.id/sosiologi-xi-/home",
-            videoLink: "https://youtu.be/Ry2GcH-H4r4",
-        },
-        {
-            id: 33,
-            title: "CodingFun",
-            image: "/lpd-moodle.webp",
-            description: "Six-section Moodle course on software and game development for Grade 10 vocational students, with H5P content and forums. Each section unlocks its practical worksheet only after a formative quiz.",
-            tags: ["Moodle", "H5P"],
-            videoLink: "https://youtu.be/UP80x1LSuHY",
-        },
-        {
-            id: 34,
-            title: "AR Classes & Objects",
-            image: "/lpd-assmblr.webp",
-            description: "Augmented reality lesson that explains classes, objects, attributes, and methods in OOP through interactive 3D cars, with toggles that show the matching Java code.",
-            tags: ["Augmented Reality", "Assemblr Studio"],
-            videoLink: "https://youtu.be/5S66ppuLzYM",
-        },
-    ],
     "Graphic Design": [
         {
             id: 8,
@@ -248,6 +220,7 @@ export const projectData = {
         {
             id: 37,
             title: "MMD-DM Dono Village Rewind",
+            image: "/mmd-dm.webp",
             description: "Closing rewind of Universitas Brawijaya's MMD-DM community program at Dono Village, Tulungagung, where I was on the documentation and design team.",
             tags: ["Rewind", "Community Service"],
             videoLink: "https://youtu.be/0ruxbp1INHk",
@@ -264,6 +237,7 @@ export const projectData = {
         {
             id: 35,
             title: "HOLOGY 7.0 Aftermovie",
+            image: "/hology-aftermovie.webp",
             description: "Official aftermovie of HOLOGY 7.0, edited by me as Head of Design, Documentation, and Multimedia.",
             tags: ["Technology", "Aftermovie"],
             videoLink: "https://www.instagram.com/p/DI0SautS8hy/",
@@ -271,6 +245,7 @@ export const projectData = {
         {
             id: 36,
             title: "Melangkah Maju",
+            image: "/hology-mv-2.webp",
             description: "Music video produced for HOLOGY 7.0.",
             tags: ["Music Video"],
             videoLink: "https://youtu.be/BnHiBGOVUDA",
@@ -324,6 +299,34 @@ export const projectData = {
             image: "/sebelahm.png",
             tags: ["Short Film"],
             videoLink: "https://youtu.be/8ZS_ld4OwLY?si=IIym9qrw3XhNa7pD",
+        },
+    ],
+    "Learning Media": [
+        {
+            id: 32,
+            title: "Harmoni Sosial",
+            image: "/video-harmoni-sosial.webp",
+            description: "Google Sites learning media on social harmony for Phase F sociology students, combining an animated video, an e-book, and Quizizz assessments, designed with the ADDIE model. 1st place at Sociotopia 1.0 (Universitas Negeri Padang).",
+            isFeatured: true,
+            tags: ["Google Sites", "Animation", "ADDIE"],
+            website: "https://sites.google.com/student.ub.ac.id/sosiologi-xi-/home",
+            videoLink: "https://youtu.be/Ry2GcH-H4r4",
+        },
+        {
+            id: 33,
+            title: "CodingFun",
+            image: "/lpd-moodle.webp",
+            description: "Six-section Moodle course on software and game development for Grade 10 vocational students, with H5P content and forums. Each section unlocks its practical worksheet only after a formative quiz.",
+            tags: ["Moodle", "H5P"],
+            videoLink: "https://youtu.be/UP80x1LSuHY",
+        },
+        {
+            id: 34,
+            title: "AR Classes & Objects",
+            image: "/lpd-assmblr.webp",
+            description: "Augmented reality lesson that explains classes, objects, attributes, and methods in OOP through interactive 3D cars, with toggles that show the matching Java code.",
+            tags: ["Augmented Reality", "Assemblr Studio"],
+            videoLink: "https://youtu.be/5S66ppuLzYM",
         },
     ]
 };
