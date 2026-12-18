@@ -248,10 +248,10 @@ const CategorySelector = () => {
                 ) : (
                     <motion.div
                         key={selectedCategory} // Triggers reanimation when category changes
-                        initial={{ opacity: 0, y: 50, scale: 0.95 }} // Initial state: hidden and slightly down
-                        animate={{ opacity: 1, y: 0, scale: 1 }} // Final state: fully visible and in normal position
-                        exit={{ opacity: 0, y: -50 }} // Exit state: hidden and slightly up
-                        transition={transition}
+                        // Container only fades; each card does its own in-view entry below
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.3 }}
                         // Fixed width on desktop: the masonry grid has no intrinsic width inside the centered flex column
                         className="min-h-[400px] w-full md:w-[750px]"
                     >
@@ -259,11 +259,16 @@ const CategorySelector = () => {
                             columnsCountBreakPoints={{ 350: 1, 750: 2 }}
                         >
                             <Masonry gutter="10px">
-                                {projects.map((project) => (
-                                    <div
+                                {projects.map((project, index) => (
+                                    <motion.div
                                         key={project.id}
-                                        className="relative w-full"
+                                        className="relative w-full cursor-pointer"
                                         onClick={() => handleOpen(project.id)}
+                                        // Each card rises slightly and fades in when it scrolls into view
+                                        initial={{ opacity: 0, y: 24 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true, amount: 0.2 }}
+                                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.08 }}
                                     >
                                         <div className="relative flex-1">
                                             {project.video ? (
@@ -316,7 +321,7 @@ const CategorySelector = () => {
                                                 }
                                             </div>
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 ))}
                             </Masonry>
                         </ResponsiveMasonry>
