@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FC } from 'react';
 import Image from "next/image";
 import { useForm } from 'react-hook-form';
@@ -14,7 +14,19 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import Link from "next/link";
 import Navbar from '../components/Navbar';
 import SwipeTransition from "../swipeTransition";
-import ReCAPTCHA from "react-google-recaptcha";
+import Script from "next/script";
+
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+const RECAPTCHA_ACTION = "CONTACT"; // must match RECAPTCHA_ACTION in api/email/route.js
+
+// Score-based reCAPTCHA Enterprise: no checkbox, a token is fetched when the form is submitted.
+function getRecaptchaToken() {
+    return new Promise((resolve, reject) => {
+        const g = window.grecaptcha?.enterprise;
+        if (!g) return reject(new Error("reCAPTCHA not loaded"));
+        g.ready(() => g.execute(RECAPTCHA_SITE_KEY, { action: RECAPTCHA_ACTION }).then(resolve, reject));
+    });
+}
 
 const CURSOR_SIZE = 100;
 const DELAY_TIME = 300;
@@ -35,7 +47,8 @@ export default function Home() {
     const onSubmit = async (data) => {
         setLoading(true); // Show loading overlay
         try {
-            await sendEmail(data);
+            const token = await getRecaptchaToken();
+            await sendEmail({ ...data, token });
             toast.success('Successfully sent a message!');
         } catch (error) {
             toast.error('Cannot send email right now.');
@@ -57,35 +70,6 @@ export default function Home() {
             }, DELAY_TIME); // Delay to show the cursor
         }
     });
-
-    const recaptchaRef = useRef(null);
-    const [isVerified, setIsVerified] = useState(false);
-
-    async function handleCaptchaSubmission(token) {
-        try {
-            if (token) {
-                await fetch("/api/captcha/", {
-                    method: "POST",
-                    headers: {
-                        Accept: "application/json",
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ token }),
-                });
-                setIsVerified(true);
-            }
-        } catch (e) {
-            setIsVerified(false);
-        }
-    }
-
-    const handleChange = (token) => {
-        handleCaptchaSubmission(token);
-    };
-
-    function handleExpired() {
-        setIsVerified(false);
-    }
 
     return (
         <SwipeTransition>
@@ -205,24 +189,26 @@ export default function Home() {
                                             ></textarea>
                                         </div>
 
-                                        <ReCAPTCHA
-                                            sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                                            ref={recaptchaRef}
-                                            onChange={handleChange}
-                                            onExpired={handleExpired}
-                                        >
-                                        </ReCAPTCHA>
+                                        <Script
+                                            src={`https://www.google.com/recaptcha/enterprise.js?render=${RECAPTCHA_SITE_KEY}`}
+                                            strategy="afterInteractive"
+                                        />
 
                                         {/* Submit Button */}
                                         <div>
                                             <button
                                                 type="submit"
                                                 className="w-full bg-indigo-500 text-white py-3 px-6 rounded-lg hover:bg-indigo-700 disabled:bg-slate-700 disabled:text-slate-400 transition duration-300"
-                                                disabled={!isVerified}
+                                                disabled={loading}
                                             >
                                                 Send Message
                                             </button>
                                         </div>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                                            Protected by reCAPTCHA. Google&apos;s{" "}
+                                            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">Privacy Policy</a> and{" "}
+                                            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">Terms</a> apply.
+                                        </p>
                                     </form>
 
                                 </div>
