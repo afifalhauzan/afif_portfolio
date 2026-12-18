@@ -14,7 +14,7 @@ import { GrMysql } from "react-icons/gr";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { FaBootstrap } from "react-icons/fa";
 import { FaFigma } from "react-icons/fa";
-import { SiAdobepremierepro } from "react-icons/si";
+import { SiAdobepremierepro, SiTypescript } from "react-icons/si";
 import { SiAdobeillustrator } from "react-icons/si";
 import { SiAdobeaftereffects } from "react-icons/si";
 import { FaArrowRightLong } from "react-icons/fa6";
@@ -411,7 +411,7 @@ export default function Home() {
                                     <div className="w-full p-4 text-left text-slate-700 dark:text-slate-200 md:mr-16">
                                         <h3 className="text-2xl font-bold">HOLOGY 7.0</h3>
                                         <div className="flex space-x-3 mb-2">
-                                            <h3 className="text-lg">Head of Creative Media</h3>
+                                            <h3 className="text-lg">Head of Design, Documentation, and Multimedia</h3>
                                             <h3 className="text-lg text-slate-400 mb-2">(2024)</h3>
                                         </div>
 
@@ -461,7 +461,7 @@ export default function Home() {
                                         <div className="w-full p-4 text-left text-slate-700 dark:text-slate-200 md:mr-8">
                                             <h3 className="text-2xl font-bold">KBMDSI UB</h3>
                                             <div className="flex space-x-3 mb-2">
-                                                <h3 className="text-lg">Information Technology Staff</h3>
+                                                <h3 className="text-lg">Staff of IT Publication</h3>
                                                 <h3 className="text-lg text-slate-400 mb-2">(2025)</h3>
                                             </div>
 
@@ -564,6 +564,14 @@ export default function Home() {
                                             <FaReact className="text-6xl md:text-5xl text-center text-blue-400" />
                                         </div>
                                         <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">React</h2>
+                                    </div>
+                                    <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
+                                        style={{ animationDelay: '0.2s' }}
+                                    >
+                                        <div className="flex justify-center items-center w-full mb-2">
+                                            <SiTypescript className="text-6xl md:text-5xl text-center text-blue-500" />
+                                        </div>
+                                        <h2 className="text-lg md:text-md font-bold text-slate-700 dark:text-white">TypeScript</h2>
                                     </div>
                                     <div className="flex w-10/12 flex-col items-center justify-center max-w-md text-center mx-auto my-2 md:mx-0 md:text-left md:mb-0 p-8 md:p-6 bg-blue-100 dark:bg-gray-800 border-2 animate-border-pulse rounded-lg shadow-lg"
                                         style={{ animationDelay: '0.4s' }}

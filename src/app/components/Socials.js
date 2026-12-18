@@ -6,7 +6,7 @@ export default function Socials() {
       {/* Social Media Icons */}
       <div className="flex space-x-8 pt-8 transition-all duration-800 ease-in-out">
         <a 
-          href="https://instagram.com/afifalhauzan._" 
+          href="https://instagram.com/afifalhauzan" 
           target="_blank" 
           rel="noopener noreferrer"
           aria-label="Visit Afif's Instagram profile (opens in new tab)"
