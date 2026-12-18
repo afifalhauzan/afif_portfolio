@@ -1,4 +1,81 @@
 export const projectData = {
+    "Websites": [
+        {
+            id: 12,
+            title: "Kak Sarah",
+            description: "AI-powered Socratic tutoring platform utilizing React (Inertia.js) and Laravel. Tested with 35+ concurrent students in a live classroom setting with zero errors, rate-limits, or server constraints.",
+            image: "/kaksarah.png",
+            isFeatured: true,
+            team: ["Afiif Al Hauzaan (me)", "Arif Ammar S.", "Naila Rahma N.", "Achmad Hasbil W.", "Ghefira Addien M.", "Shananda Putri A."],
+            tags: ["React", "Laravel", "Inertia.js", "OpenAI"],
+            github: "https://github.com/afifalhauzan/kelassarah_web"
+        },
+        {
+            id: 13,
+            title: "SMKN 5 Malang",
+            description: "Fullstack school assessment and gallery platform serving 1,000+ users. Implemented Next.js 14 (App Router) and Laravel, utilizing SWR for optimized client-side data fetching and caching.",
+            image: "/smkn5.png",
+            isFeatured: true,
+            team: ["Afiif Al Hauzaan (me)"],
+            tags: ["Next.js 14", "Laravel", "SWR", "Docker"],
+            github: "https://github.com/afifalhauzan/galerismkn5_web"
+        },
+        {
+            id: 14,
+            title: "IT FEST 2025",
+            description: "National-scale competition platform that handled 15,000+ views. Successfully sliced the design and integrated a Next.js frontend with a Golang-based backend API using a feature-based architecture and GitHub PR workflow.",
+            image: "/itfest.png",
+            isFeatured: true,
+            team: ["Muhammad Syauqi I.", "Alfi Tsani", "Ketut Bagus Wedanta A. M.", "Afiif Al Hauzaan (me)", "Azmi Al Ghifari Rahman", "Achmad Hasbil W."],
+            tags: ["Next.js", "Golang API", "Tailwind CSS"],
+            website: "https://itfest-filkom.com/"
+        },
+        {
+            id: 15,
+            title: "AsistenKita",
+            description: "Domestic worker marketplace built with Next.js and TypeScript. Implements TanStack Query for efficient server state management including caching, pagination, and filtering.",
+            image: "/asistenkita.png",
+            isFeatured: true,
+            team: ["Afiif Al Hauzaan (me)", "Atha Azzahra K. N.", "Elvira Rosa K."],
+            tags: ["Next.js 14", "TypeScript", "TanStack Query", "Appwrite Backend"],
+            website: "https://asistenkita.vercel.app/"
+        },
+        {
+            id: 16,
+            title: "Xhiexplore",
+            description: "A virtual art exhibition by Scienta SMANSA (Class of 2020-2023, SMA Negeri 1 Pontianak) showcasing over 40 creative works. Hosted using Spatial",
+            image: "/xhiexplore.png",
+            isFeatured: true,
+            team: ["Afiif Al Hauzaan (me)", "Wira Kasyfurrahman."],
+            tags: ["3D Museum", "Bootstrap", "Unity"],
+            website: "https://afifalhauzan.github.io/xhiexplore-site/",
+        },
+        {
+            id: 17,
+            title: "Past Portfolio",
+            description: "My first portfolio website, showcasing many types of projects.",
+            image: "/framer.png",
+            tags: ["Framer", "Website"],
+            website: "https://afifalhauzan.framer.website/",
+        },
+        {
+            id: 18,
+            title: "PortalMABA",
+            description: "A backend-focused website for welcoming and managing freshman students. The feature includes attendance, activity notebook, managing groups, and assignment",
+            image: "/portalmaba.png",
+            tags: ["Lavavel", "MySQL", "Tailwind", "Laravel Breeze"],
+            github: "https://github.com/afifalhauzan/pkkmb_admin_pweb",
+        },
+        {
+            id: 19,
+            title: "Simple Blog Site",
+            description: "A Technology Blog website for learning Laravel + Blade + Tailwind.",
+            team: ["Afiif Al Hauzaan (me)", "Yusuf Whisnu T. W.", "Zahwa Naurah P."],
+            image: "/blog.png",
+            tags: ["Lavavel", "MySQL", "Tailwind"],
+            github: "https://github.com/afifalhauzan/Blog-Beginner-group-7",
+        },
+    ],
     "UI/UX": [
         {
             id: 1,
@@ -104,83 +181,6 @@ export const projectData = {
             design: "https://drive.google.com/file/d/1Zid2_M2jeKkTozU171wFdoniTk31yPup/view?usp=sharing",
         },
     ],
-    "Websites": [
-        {
-            id: 12,
-            title: "Kak Sarah",
-            description: "AI-powered Socratic tutoring platform utilizing React (Inertia.js) and Laravel. Tested with 35+ concurrent students in a live classroom setting with zero errors, rate-limits, or server constraints.",
-            image: "/kaksarah.png",
-            isFeatured: true,
-            team: ["Afiif Al Hauzaan (me)", "Arif Ammar S.", "Naila Rahma N.", "Achmad Hasbil W.", "Ghefira Addien M.", "Shananda Putri A."],
-            tags: ["React", "Laravel", "Inertia.js", "OpenAI"],
-            github: "https://github.com/afifalhauzan/kelassarah_web"
-        },
-        {
-            id: 13,
-            title: "SMKN 5 Malang",
-            description: "Fullstack school assessment and gallery platform serving 1,000+ users. Implemented Next.js 14 (App Router) and Laravel, utilizing SWR for optimized client-side data fetching and caching.",
-            image: "/smkn5.png",
-            isFeatured: true,
-            team: ["Afiif Al Hauzaan (me)"],
-            tags: ["Next.js 14", "Laravel", "SWR", "Docker"],
-            github: "https://github.com/afifalhauzan/galerismkn5_web"
-        },
-        {
-            id: 14,
-            title: "IT FEST 2025",
-            description: "National-scale competition platform that handled 15,000+ views. Successfully sliced the design and integrated a Next.js frontend with a Golang-based backend API using a feature-based architecture and GitHub PR workflow.",
-            image: "/itfest.png",
-            isFeatured: true,
-            team: ["Muhammad Syauqi I.", "Alfi Tsani", "Ketut Bagus Wedanta A. M.", "Afiif Al Hauzaan (me)", "Azmi Al Ghifari Rahman", "Achmad Hasbil W."],
-            tags: ["Next.js", "Golang API", "Tailwind CSS"],
-            website: "https://itfest-filkom.com/"
-        },
-        {
-            id: 15,
-            title: "AsistenKita",
-            description: "Domestic worker marketplace built with Next.js and TypeScript. Implements TanStack Query for efficient server state management including caching, pagination, and filtering.",
-            image: "/asistenkita.png",
-            isFeatured: true,
-            team: ["Afiif Al Hauzaan (me)", "Atha Azzahra K. N.", "Elvira Rosa K."],
-            tags: ["Next.js 14", "TypeScript", "TanStack Query", "Appwrite Backend"],
-            website: "https://asistenkita.vercel.app/"
-        },
-        {
-            id: 16,
-            title: "Xhiexplore",
-            description: "A virtual art exhibition by Scienta SMANSA (Class of 2020-2023, SMA Negeri 1 Pontianak) showcasing over 40 creative works. Hosted using Spatial",
-            image: "/xhiexplore.png",
-            isFeatured: true,
-            team: ["Afiif Al Hauzaan (me)", "Wira Kasyfurrahman."],
-            tags: ["3D Museum", "Bootstrap", "Unity"],
-            website: "https://afifalhauzan.github.io/xhiexplore-site/",
-        },
-        {
-            id: 17,
-            title: "Past Portfolio",
-            description: "My first portfolio website, showcasing many types of projects.",
-            image: "/framer.png",
-            tags: ["Framer", "Website"],
-            website: "https://afifalhauzan.framer.website/",
-        },
-        {
-            id: 18,
-            title: "PortalMABA",
-            description: "A backend-focused website for welcoming and managing freshman students. The feature includes attendance, activity notebook, managing groups, and assignment",
-            image: "/portalmaba.png",
-            tags: ["Lavavel", "MySQL", "Tailwind", "Laravel Breeze"],
-            github: "https://github.com/afifalhauzan/pkkmb_admin_pweb",
-        },
-        {
-            id: 19,
-            title: "Simple Blog Site",
-            description: "A Technology Blog website for learning Laravel + Blade + Tailwind.",
-            team: ["Afiif Al Hauzaan (me)", "Yusuf Whisnu T. W.", "Zahwa Naurah P."],
-            image: "/blog.png",
-            tags: ["Lavavel", "MySQL", "Tailwind"],
-            github: "https://github.com/afifalhauzan/Blog-Beginner-group-7",
-        },
-    ],
     "Videography": [
         {
             id: 20,
@@ -242,15 +242,7 @@ export const projectData = {
             videoLink: "https://youtu.be/8ZS_ld4OwLY?si=IIym9qrw3XhNa7pD",
         },
     ],
+    // Empty categories show a "Coming soon" placeholder
     "Motion Graphics": [
-        {
-            id: 27,
-            title: "Eftychia",
-            isFeatured: true,
-            description: "Class of 2023 SMAN 1 Pontianak's Farewell. It's a 6 minute aftermovie that showcases our graduation party, took 1 month for editing this.",
-            image: "/efty.png",
-            tags: ["School", "Aftermovie"],
-            videoLink: "https://www.instagram.com/p/C81OsVYsLfu/",
-        },
     ]
 };

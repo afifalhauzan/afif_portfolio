@@ -16,6 +16,18 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 import { projectData } from "@/app/projectData";
 
+// Tab order follows the key order in projectData.js
+const categories = Object.keys(projectData);
+
+// Link buttons in the detail panel, in display order
+const linkButtons = [
+    { key: "figma", label: "Check out the Prototype!", icon: <Image src="/sigma.svg" alt="Figma Logo" width={40} height={40} className="object-contain" /> },
+    { key: "videoLink", label: "Watch the video!", icon: <FaYoutube className="text-3xl" /> },
+    { key: "website", label: "Visit the website!", icon: <RiGlobalLine className="text-3xl" /> },
+    { key: "github", label: "The Repository", icon: <FaGithub className="text-3xl" /> },
+    { key: "design", label: "Check out the Designs!", icon: <FaPenNib className="text-3xl" /> },
+];
+
 const transition = {
     duration: 0.4,
     ease: [0, 0.5, 0.8, 1.01],
@@ -24,14 +36,16 @@ const transition = {
 
 
 const CategorySelector = () => {
-    const [selectedCategory, setSelectedCategory] = useState("Websites");
+    const searchParams = useSearchParams();
+    // Start from the URL's category so the first history update doesn't overwrite a deep link
+    const categoryFromUrl = (cat) => (categories.includes(cat) ? cat : categories[0]);
+    const [selectedCategory, setSelectedCategory] = useState(() => categoryFromUrl(searchParams.get("category")));
     const [underlineWidth, setUnderlineWidth] = useState(0);
     const [underlineLeft, setUnderlineLeft] = useState(0);
     const [isMoreOpen, setIsMoreOpen] = useState(false);
     const [moreOpenId, setMoreOpenId] = useState(null);
     const tabsRef = useRef([]);
 
-    const searchParams = useSearchParams();
     const [activeProjectId, setActiveProjectId] = useState(null); // Tracks active project
 
     useEffect(() => {
@@ -39,25 +53,19 @@ const CategorySelector = () => {
         const id = searchParams.get("id");
         const category = searchParams.get("category");
 
-        console.log("Extracted ID:", id); // ✅ Logs correct value from URL
-        console.log("Extracted Category:", category); // ✅ Logs category from URL
-
         setActiveProjectId(id ? Number(id) : null);
-        setSelectedCategory(category || 'Websites');
+        setSelectedCategory(categoryFromUrl(category));
     }, [searchParams]); // ✅ Updates when URL changes
 
     useEffect(() => {
-        // Initialize underline position for the default category
-        const defaultIndex = ["Websites", "UI/UX", "Graphic Design", "Videography", "Motion Graphics"].indexOf(selectedCategory);
+        // Keep the pill under the active tab (also when the category comes from the URL)
+        const defaultIndex = categories.indexOf(selectedCategory);
         if (tabsRef.current[defaultIndex]) {
             const currentTab = tabsRef.current[defaultIndex];
             setUnderlineLeft(currentTab.offsetLeft);
             setUnderlineWidth(currentTab.clientWidth);
         }
-    }, []);
-
-    // ✅ Track activeProjectId updates separately
-    console.log("Updated activeProjectId:", activeProjectId);
+    }, [selectedCategory]);
 
     const handleClose = () => {
         setActiveProjectId(null); // Close sliding tab
@@ -71,28 +79,24 @@ const CategorySelector = () => {
 
     // ✅ Find the active project AFTER state updates
     const activeProject = projectData[selectedCategory]?.find((p) => p.id === activeProjectId);
-    console.log("Active Project:", activeProjectId); // ✅ Should log correctly after state updates
 
-    // Function to handle category selection
-    const handleCategoryClick = (category, index) => {
-        handleClose(); // Call the second function
-        setTimeout(() => {
-            setSelectedCategory(category);
-            window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
-            //weird placement but it works tbh i didnt really understand react state changes lol
-            const currentTab = tabsRef.current[index];
-            setUnderlineLeft(currentTab?.offsetLeft ?? 0);
-            setUnderlineWidth(currentTab?.clientWidth ?? 0);
-        }, 0); // Delay ensures state changes propagate properly
+    // Switch tab: close the panel and write the NEW category to the URL in one step
+    // (the pill position follows selectedCategory in the effect above)
+    const handleCategoryClick = (category) => {
+        setActiveProjectId(null);
+        setSelectedCategory(category);
+        window.history.pushState(null, "", `/projects?category=${category}`);
     };
 
     const [loading, setLoading] = useState(true);
+    const projects = projectData[selectedCategory] ?? [];
+    const isEmpty = projects.length === 0;
 
     useEffect(() => {
         setLoading(true); // Set loading when category changes
 
-        // Special case: skip loading if Motion Graphics
-        if (selectedCategory === "Motion Graphics") {
+        // Empty categories show the placeholder right away
+        if ((projectData[selectedCategory] ?? []).length === 0) {
             setLoading(false);
             return;
         }
@@ -100,7 +104,10 @@ const CategorySelector = () => {
         // Randomly choose a loading delay from the array [150, 200, 300]
         const randomDelay = [100, 200, 300, 350][Math.floor(Math.random() * 4)];
         const timeout = setTimeout(() => setLoading(false), randomDelay); // Simulate loading delay with random value
-        window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
+        // Only rewrite the URL when the category actually changed, so ?id= deep links survive
+        if (new URLSearchParams(window.location.search).get("category") !== selectedCategory) {
+            window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
+        }
 
         return () => clearTimeout(timeout);
     }, [selectedCategory]); // Runs whenever selectedCategory changes
@@ -109,7 +116,7 @@ const CategorySelector = () => {
         <div className="flex flex-col justify-center md:items-center mt-4 overflow-x-auto overflow-y-hidden">
             <div className="relative flex flex-col md:flex-row space-y-4 md:space-y-0 mt-6 p-2 rounded-2xl md:rounded-3xl overflow-x-auto">
                 <ul className="flex z-10 whitespace-nowrap text-sm font-medium text-center text-gray-500 dark:text-gray-400">
-                    {["Websites", "UI/UX", "Graphic Design", "Videography", "Motion Graphics"].map((category, index) => (
+                    {categories.map((category, index) => (
                         <li className="me-2" key={category}>
                             <button
                                 ref={(el) => (tabsRef.current[index] = el)}
@@ -118,7 +125,7 @@ const CategorySelector = () => {
                                     : "hover:text-gray-900 dark:hover:text-white"
                                     }`}
                                 onClick={() => {
-                                    handleCategoryClick(category, index); // Call the first function
+                                    handleCategoryClick(category);
                                 }}
                             >
                                 {category}
@@ -177,98 +184,28 @@ const CategorySelector = () => {
                             </div>
                         ) : null}
 
-                        {activeProjectId && activeProject.figma ? (
-                            <a href={activeProject.figma}
-                                target="_blank"
-                                rel="noopener noreferrer">
-                                <div className="flex flex-row justify-center items-center p-2 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
-                                    <div className="flex w-1/8 justify-center items-center">
-                                        <Image
-                                            src="/sigma.svg"
-                                            alt="Figma Logo"
-                                            width={40}
-                                            height={40}
-                                            className="object-contain"
-                                        />
-                                    </div>
-                                    <p
-                                        className="flex items-center justify-center text-center text-md md:text-lg">
-                                        Check out the Prototype!
-                                    </p>
-                                </div>
-                            </a>
-                        ) : null}
-
-                        {activeProjectId && activeProject.videoLink ? (
-                            <a href={activeProject.videoLink}
+                        {linkButtons.filter(({ key }) => activeProject[key]).map(({ key, label, icon }) => (
+                            <a key={key}
+                                href={activeProject[key]}
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 <div className="flex flex-row justify-center items-center p-3 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
-                                    <div className="flex w-1/7 justify-center items-center ">
-                                        <FaYoutube className="text-3xl" />
+                                    <div className="flex justify-center items-center">
+                                        {icon}
                                     </div>
-                                    <p
-                                        className="flex items-center justify-start text-left text-md md:text-lg">
-                                        Watch the video!
+                                    <p className="flex items-center justify-center text-center text-md md:text-lg">
+                                        {label}
                                     </p>
                                 </div>
                             </a>
-                        ) : null}
-
-                        {activeProjectId && activeProject.website ? (
-                            <a href={activeProject.website}
-                                target="_blank"
-                                rel="noopener noreferrer">
-                                <div className="flex flex-row justify-center items-center p-3 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
-                                    <div className="flex w-1/8 justify-center items-center">
-                                        <RiGlobalLine className="text-3xl" />
-                                    </div>
-                                    <p
-                                        className="flex items-center justify-center text-center text-md md:text-lg">
-                                        Visit the website!
-                                    </p>
-                                </div>
-                            </a>
-                        ) : null}
-
-                        {activeProjectId && activeProject.github ? (
-                            <a href={activeProject.github}
-                                target="_blank"
-                                rel="noopener noreferrer">
-                                <div className="flex flex-row justify-center items-center p-3 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
-                                    <div className="flex w-1/8 justify-center items-center">
-                                        <FaGithub className="text-3xl" />
-                                    </div>
-                                    <p
-                                        className="flex items-center justify-center text-center text-md md:text-lg">
-                                        The Repository
-                                    </p>
-                                </div>
-                            </a>
-                        ) : null}
-
-                        {activeProjectId && activeProject.design ? (
-                            <a href={activeProject.design}
-                                target="_blank"
-                                rel="noopener noreferrer">
-                                <div className="flex flex-row justify-center items-center p-3 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
-                                    <div className="flex w-1/8 justify-center items-center">
-                                        <FaPenNib className="text-3xl" />
-                                    </div>
-                                    <p
-                                        className="flex items-center justify-center text-center text-md md:text-lg">
-                                        Check out the Designs!
-                                    </p>
-                                </div>
-                            </a>
-                        ) : null}
+                        ))}
                     </div>
                 )}
             </div>
 
             {/* Content area displaying the project cards */}
             <div className="mt-4">
-                {selectedCategory === "Motion Graphics" ? (
+                {isEmpty ? (
                     <motion.div
                         key={selectedCategory} // Triggers reanimation when category changes
                         initial={{ opacity: 0, y: 20, scale: 0.95 }} // Initial state: hidden and slightly down
@@ -302,13 +239,14 @@ const CategorySelector = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }} // Final state: fully visible and in normal position
                         exit={{ opacity: 0, y: -50 }} // Exit state: hidden and slightly up
                         transition={transition}
-                        className="min-h-[400px]"
+                        // Fixed width on desktop: the masonry grid has no intrinsic width inside the centered flex column
+                        className="min-h-[400px] w-full md:w-[750px]"
                     >
                         <ResponsiveMasonry
                             columnsCountBreakPoints={{ 350: 1, 750: 2 }}
                         >
                             <Masonry gutter="10px">
-                                {projectData[selectedCategory].map((project) => (
+                                {projects.map((project) => (
                                     <div
                                         key={project.id}
                                         className="relative"
@@ -367,16 +305,6 @@ const CategorySelector = () => {
                             </Masonry>
                         </ResponsiveMasonry>
 
-                        {projectData[selectedCategory].map((project) => (
-                            <div
-                                key={project.id}
-                                className="w-[750px] bg-white rounded-xl shadow-xl md:mb-0 flex flex-col"
-                            >
-                                <div className="relative flex-1">
-
-                                </div>
-                            </div>
-                        ))}
                     </motion.div>
                 )}
 

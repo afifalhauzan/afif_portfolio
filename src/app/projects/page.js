@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useMouseMove, useValue, animate, withEase } from "react-ui-animate";
 import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
@@ -20,14 +20,9 @@ const fadeInUp = {
 
 export default function Home() {
     const [cursorVisible, setCursorVisible] = useState(false);
-    const [selected, setSelected] = useState("UI/UX");
 
     const x = useValue(0);
     const y = useValue(0);
-
-    const handleSelect = (category) => {
-        setSelected(category);
-    };
 
     useMouseMove(({ mouseX, mouseY }) => {
         const scrollY = window.scrollY || 0; // Get the vertical scroll offset
