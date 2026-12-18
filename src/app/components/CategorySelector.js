@@ -162,7 +162,7 @@ const CategorySelector = () => {
                         >
                             <FaArrowLeftLong />
                             <a>Back to Project</a>
-                            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-xs font-sans font-semibold leading-none text-slate-500 dark:text-gray-400 border border-slate-300 dark:border-gray-600 rounded-md">
+                            <kbd className="hidden md:inline-block px-1.5 py-1 text-xs pb-[5px] mt-[2px] font-sans font-semibold leading-none text-slate-500 dark:text-gray-400 border border-slate-300 dark:border-gray-600 rounded-md">
                                 esc
                             </kbd>
                         </div>
@@ -262,7 +262,7 @@ const CategorySelector = () => {
                                 {projects.map((project) => (
                                     <div
                                         key={project.id}
-                                        className="relative"
+                                        className="relative w-full"
                                         onClick={() => handleOpen(project.id)}
                                     >
                                         <div className="relative flex-1">
@@ -279,6 +279,9 @@ const CategorySelector = () => {
                                                     <source src={`/videos/${project.video}`} type="video/mp4" />
                                                     Your browser does not support the video tag.
                                                 </video>
+                                            ) : !project.image ? (
+                                                // Placeholder until the card image is added to public/
+                                                <div className="w-full aspect-[16/9] rounded-xl bg-gradient-to-br from-blue-700 via-slate-700 to-[#292F44]" />
                                             ) : (
                                                 <Image
                                                     src={project.image}

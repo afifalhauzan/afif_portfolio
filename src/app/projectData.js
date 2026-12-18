@@ -1,6 +1,25 @@
 export const projectData = {
     "Websites": [
         {
+            id: 28,
+            title: "TelaahKarier",
+            image: "/telaahkarier.webp",
+            description: "AI-powered platform that helps job seekers assess the risk of job postings from text, a screenshot, or a link, with red flags, supporting sources, and next-step checks. I led the team and owned the frontend, UI/UX design, and product demo. Top 20 finalist among 470 teams at GEMASTIK XIX 2026 (Software Development); usability testing showed 100% task success and SUS 84.75.",
+            isFeatured: true,
+            team: ["Afiif Al Hauzaan (me)", "Gaung Taqwa I.", "Muhammad Ahmad Rofi'us S."],
+            tags: ["Next.js", "TypeScript", "Laravel", "LangChain", "Gemini", "Vercel AI SDK"],
+            github: "https://github.com/afifalhauzan/telaah_karier",
+        },
+        {
+            id: 29,
+            title: "iGEM UBrawijaya Wiki",
+            image: "/igem-landing.webp",
+            description: "Frontend of the iGEM 2026 UBrawijaya Indonesia Wiki, documenting CATCHERs, the team's synthetic biology project presented at the iGEM Grand Jamboree in Paris. Built reusable components and scroll-triggered storytelling animations with GSAP.",
+            isFeatured: true,
+            tags: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
+            website: "https://2026.igem.wiki/ubrawijaya-indonesia",
+        },
+        {
             id: 12,
             title: "Kak Sarah",
             description: "AI-powered Socratic tutoring platform utilizing React (Inertia.js) and Laravel. Tested with 35+ concurrent students in a live classroom setting with zero errors, rate-limits, or server constraints.",
@@ -29,6 +48,21 @@ export const projectData = {
             team: ["Muhammad Syauqi I.", "Alfi Tsani", "Ketut Bagus Wedanta A. M.", "Afiif Al Hauzaan (me)", "Azmi Al Ghifari Rahman", "Achmad Hasbil W."],
             tags: ["Next.js", "Golang API", "Tailwind CSS"],
             website: "https://itfest-filkom.com/"
+        },
+        {
+            id: 30,
+            title: "TehMbois",
+            image: "/tehmbois.webp",
+            description: "Web-based digital experience concept for local beverage SMEs: branding, product discovery, checkout simulation, and queue-code generation. 1st place out of 40 teams at the Web Creation Competition 2026 (UNISNU Jepara).",
+            tags: ["Web Design", "Frontend", "Branding"],
+        },
+        {
+            id: 31,
+            title: "Dono Village Chatbot",
+            image: "/dono-village.jpg",
+            description: "Rule-based WhatsApp chatbot for public information services at Dono Village, Tulungagung, built during Universitas Brawijaya's MMD-DM community program. Includes an admin CRUD panel and real-time staff notifications via Google Apps Script.",
+            tags: ["Laravel", "MySQL", "WhatsApp Business API"],
+            github: "https://github.com/afifalhauzan/chatbotwhatsapp_dono",
         },
         {
             id: 15,
@@ -63,7 +97,7 @@ export const projectData = {
             title: "PortalMABA",
             description: "A backend-focused website for welcoming and managing freshman students. The feature includes attendance, activity notebook, managing groups, and assignment",
             image: "/portalmaba.png",
-            tags: ["Lavavel", "MySQL", "Tailwind", "Laravel Breeze"],
+            tags: ["Laravel", "MySQL", "Tailwind", "Laravel Breeze"],
             github: "https://github.com/afifalhauzan/pkkmb_admin_pweb",
         },
         {
@@ -72,7 +106,7 @@ export const projectData = {
             description: "A Technology Blog website for learning Laravel + Blade + Tailwind.",
             team: ["Afiif Al Hauzaan (me)", "Yusuf Whisnu T. W.", "Zahwa Naurah P."],
             image: "/blog.png",
-            tags: ["Lavavel", "MySQL", "Tailwind"],
+            tags: ["Laravel", "MySQL", "Tailwind"],
             github: "https://github.com/afifalhauzan/Blog-Beginner-group-7",
         },
     ],
@@ -119,11 +153,12 @@ export const projectData = {
         {
             id: 5,
             title: "Mentorify",
-            description: "Mentorify is a mobile-based application that provides essential information about tutors and additional resources in the education field. With Mentorify, users can find tutors that match their specific needs and learning styles, making the learning process more effective and enjoyable. The app also offers features that make it easier to search for and access details about tutor schedules and experience, helping users select the best match for their educational goals.",
+            description: "A mobile app for finding private tutors that match students' needs and learning styles. Designed end to end in Figma as the final project of the Raion Community UI/UX Internship, then built as an Android app (Kotlin, Jetpack Compose, Supabase) where I was tech lead of a 5-person team and owned the tutor feature.",
             image: "/mentorify.png",
             team: ["Afiif Al Hauzaan (me)", "Aditya Rizki P."],
             figma: "https://www.figma.com/proto/ArGcCKH35t6GndJnMZvmrc/kelompok-les-lesgooooooooo?page-id=0%3A1&node-id=21-64&p=f&viewport=20%2C264%2C0.05&t=phPHRzuSl9ksaj7Q-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=21%3A64&show-proto-sidebar=1",
-            tags: ["SDGs 4", "UI/UX"]
+            tags: ["SDGs 4", "UI/UX", "Kotlin", "Jetpack Compose"],
+            github: "https://github.com/afifalhauzan/mentorify_kotlin",
         },
         {
             id: 6,
@@ -142,6 +177,34 @@ export const projectData = {
             team: ["Ayudia Jayanti", "Afiif Al Hauzaan (me)", "Adisty Ningrum D."],
             figma: "https://www.figma.com/proto/mpqfDaaHlyY9r00eHOREhO/PetCare?page-id=5%3A92&node-id=174-2311&p=f&viewport=356%2C230%2C0.09&t=dhdw33BseK85QWNN-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=174%3A2311&show-proto-sidebar=1",
             tags: ["SDGs 3", "UI/UX"]
+        },
+    ],
+    "Learning Media": [
+        {
+            id: 32,
+            title: "Harmoni Sosial",
+            image: "/video-harmoni-sosial.webp",
+            description: "Google Sites learning media on social harmony for Phase F sociology students, combining an animated video, an e-book, and Quizizz assessments, designed with the ADDIE model. 1st place at Sociotopia 1.0 (Universitas Negeri Padang).",
+            isFeatured: true,
+            tags: ["Google Sites", "Animation", "ADDIE"],
+            website: "https://sites.google.com/student.ub.ac.id/sosiologi-xi-/home",
+            videoLink: "https://youtu.be/Ry2GcH-H4r4",
+        },
+        {
+            id: 33,
+            title: "CodingFun",
+            image: "/lpd-moodle.webp",
+            description: "Six-section Moodle course on software and game development for Grade 10 vocational students, with H5P content and forums. Each section unlocks its practical worksheet only after a formative quiz.",
+            tags: ["Moodle", "H5P"],
+            videoLink: "https://youtu.be/UP80x1LSuHY",
+        },
+        {
+            id: 34,
+            title: "AR Classes & Objects",
+            image: "/lpd-assmblr.webp",
+            description: "Augmented reality lesson that explains classes, objects, attributes, and methods in OOP through interactive 3D cars, with toggles that show the matching Java code.",
+            tags: ["Augmented Reality", "Assemblr Studio"],
+            videoLink: "https://youtu.be/5S66ppuLzYM",
         },
     ],
     "Graphic Design": [
@@ -183,6 +246,13 @@ export const projectData = {
     ],
     "Videography": [
         {
+            id: 37,
+            title: "MMD-DM Dono Village Rewind",
+            description: "Closing rewind of Universitas Brawijaya's MMD-DM community program at Dono Village, Tulungagung, where I was on the documentation and design team.",
+            tags: ["Rewind", "Community Service"],
+            videoLink: "https://youtu.be/0ruxbp1INHk",
+        },
+        {
             id: 20,
             title: "Eftychia",
             isFeatured: true,
@@ -190,6 +260,20 @@ export const projectData = {
             image: "/efty.png",
             tags: ["School", "Aftermovie"],
             videoLink: "https://www.instagram.com/p/C81OsVYsLfu/",
+        },
+        {
+            id: 35,
+            title: "HOLOGY 7.0 Aftermovie",
+            description: "Official aftermovie of HOLOGY 7.0, edited by me as Head of Design, Documentation, and Multimedia.",
+            tags: ["Technology", "Aftermovie"],
+            videoLink: "https://www.instagram.com/p/DI0SautS8hy/",
+        },
+        {
+            id: 36,
+            title: "Melangkah Maju",
+            description: "Music video produced for HOLOGY 7.0.",
+            tags: ["Music Video"],
+            videoLink: "https://youtu.be/BnHiBGOVUDA",
         },
         {
             id: 21,
@@ -236,13 +320,10 @@ export const projectData = {
         {
             id: 26,
             title: "Sebelah Mata",
-            description: "Short film about honesty themed around highschool. Got into national finalists from KPK",
+            description: "Short film about honesty themed around high school.",
             image: "/sebelahm.png",
             tags: ["Short Film"],
             videoLink: "https://youtu.be/8ZS_ld4OwLY?si=IIym9qrw3XhNa7pD",
         },
-    ],
-    // Empty categories show a "Coming soon" placeholder
-    "Motion Graphics": [
     ]
 };

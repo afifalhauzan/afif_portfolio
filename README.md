@@ -54,7 +54,8 @@ public/                       Card images (*.png/jpg) and public/videos/*.mp4
 }
 ```
 
-Categories are the keys of `projectData` and the tabs follow their order: `Websites`, `UI/UX`, `Graphic Design`, `Videography`, `Motion Graphics`.
-Adding a new key (e.g. `"Learning Media": [...]`) adds a new tab. A category with an empty array shows a "Coming soon" placeholder.
+Categories are the keys of `projectData` and the tabs follow their order: `Websites`, `UI/UX`, `Learning Media`, `Graphic Design`, `Videography`.
+Adding a new key adds a new tab. A category with an empty array shows a "Coming soon" placeholder.
+A card without `image` (and without `video`) shows a gradient placeholder until the image is added.
 
 Card order follows array order. Run `npm run build` before pushing to catch typos in the data file.
