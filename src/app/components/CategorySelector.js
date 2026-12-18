@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, Suspense } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { usePathname } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 import Image from 'next/image';
@@ -27,6 +27,47 @@ const linkButtons = [
     { key: "github", label: "The Repository", icon: <FaGithub className="text-3xl" /> },
     { key: "design", label: "Check out the Designs!", icon: <FaPenNib className="text-3xl" /> },
 ];
+
+// Detail panel: rows enter one by one with a slightly bouncy spring (a little overshoot,
+// like the content has inertia), and leave together with a quick fade.
+const panelContent = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+    exit: { opacity: 0, y: -8, transition: { duration: 0.15, ease: "easeIn" } },
+};
+const panelRow = {
+    hidden: { opacity: 0, y: 12 },
+    show: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            y: { type: "spring", stiffness: 250, damping: 30, mass: 0.4 }, // overshoots ~2px, then settles
+            opacity: { duration: 0.3, ease: "easeOut" }, // no bounce on opacity
+        },
+    },
+};
+
+// Give up waiting for slow media after this long and show the grid anyway
+const MEDIA_TIMEOUT_MS = 8000;
+
+// Card wrapper: rises slightly and fades in once it is in view, but only after
+// the whole category's media has loaded (ready), so nothing animates while hidden.
+function RevealCard({ ready, delay, children, ...props }) {
+    const ref = useRef(null);
+    const inView = useInView(ref, { once: true, amount: 0.2 });
+    const show = ready && inView;
+    return (
+        <motion.div
+            ref={ref}
+            initial={{ opacity: 0, y: 16 }}
+            animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: show ? delay : 0 }}
+            {...props}
+        >
+            {children}
+        </motion.div>
+    );
+}
 
 const transition = {
     duration: 0.4,
@@ -89,6 +130,11 @@ const CategorySelector = () => {
 
     // ✅ Find the active project AFTER state updates
     const activeProject = projectData[selectedCategory]?.find((p) => p.id === activeProjectId);
+    // Keep the last opened project around so the panel still has content while it slides out
+    const lastProjectRef = useRef(null);
+    if (activeProject) lastProjectRef.current = activeProject;
+    const panelProject = activeProject ?? lastProjectRef.current;
+    const panelOpen = Boolean(activeProject);
 
     // Switch tab: close the panel and write the NEW category to the URL in one step
     // (the pill position follows selectedCategory in the effect above)
@@ -98,29 +144,40 @@ const CategorySelector = () => {
         window.history.pushState(null, "", `/projects?category=${category}`);
     };
 
-    const [loading, setLoading] = useState(true);
     const projects = projectData[selectedCategory] ?? [];
     const isEmpty = projects.length === 0;
 
+    // Real loading state: wait until every card image/video of this category has loaded
+    // (or failed), with a timeout so a slow file never blocks the grid forever.
+    const mediaIds = projects.filter((p) => p.image || p.video).map((p) => p.id);
+    const [loadedIds, setLoadedIds] = useState(() => new Set());
+    const [timedOut, setTimedOut] = useState(false);
+    const markLoaded = (id) =>
+        setLoadedIds((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+    const loadedCount = mediaIds.filter((id) => loadedIds.has(id)).length;
+    // The masonry column count depends on the window width, which the server doesn't know,
+    // so the grid only renders in the browser (the server sends the spinner).
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    // Categories whose media already finished loading during this visit to /projects.
+    // Switching back to one of them skips the spinner; leaving the page resets this.
+    const loadedCategories = useRef(new Set());
+    const waitingForMedia = !isEmpty && !timedOut && loadedCount < mediaIds.length;
+    if (mounted && !waitingForMedia) loadedCategories.current.add(selectedCategory);
+    const loading = !mounted || (waitingForMedia && !loadedCategories.current.has(selectedCategory));
+
     useEffect(() => {
-        setLoading(true); // Set loading when category changes
+        setLoadedIds(new Set());
+        setTimedOut(false);
+        const timeout = setTimeout(() => setTimedOut(true), MEDIA_TIMEOUT_MS);
 
-        // Empty categories show the placeholder right away
-        if ((projectData[selectedCategory] ?? []).length === 0) {
-            setLoading(false);
-            return;
-        }
-
-        // Randomly choose a loading delay from the array [150, 200, 300]
-        const randomDelay = [100, 200, 300, 350][Math.floor(Math.random() * 4)];
-        const timeout = setTimeout(() => setLoading(false), randomDelay); // Simulate loading delay with random value
         // Only rewrite the URL when the category actually changed, so ?id= deep links survive
         if (new URLSearchParams(window.location.search).get("category") !== selectedCategory) {
             window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
         }
 
         return () => clearTimeout(timeout);
-    }, [selectedCategory]); // Runs whenever selectedCategory changes
+    }, [selectedCategory]);
 
     return (
         <div className="flex flex-col justify-center md:items-center mt-4 overflow-x-auto overflow-y-hidden">
@@ -143,19 +200,25 @@ const CategorySelector = () => {
                         </li>
                     ))}
                 </ul>
-                <span
-                    className="absolute left-0 h-[45px] transform -translate-y-[17px] md:translate-y-[0px] bg-blue-600 rounded-full transition-all duration-300"
-                    style={{ width: underlineWidth, left: underlineLeft }}
+                {/* Active-tab pill: springs to the new tab with a slight overshoot */}
+                <motion.span
+                    className="absolute left-0 h-[45px] transform -translate-y-[17px] md:translate-y-[0px] bg-blue-600 rounded-full"
+                    initial={false}
+                    animate={{ left: underlineLeft, width: underlineWidth }}
+                    transition={{ type: "spring", stiffness: 380, damping: 32, mass: 0.9 }} // ~3% overshoot
                 />
             </div>
 
             {/* Sliding Tab */}
             <div
-                className={`fixed top-0 right-0 w-full sm:w-2/3 md:w-1/3 h-full bg-slate-100 dark:bg-gray-800 shadow-xl z-50 transform transition-transform duration-300 ${activeProjectId ? "translate-x-0" : "translate-x-full"
+                className={`fixed top-0 right-0 w-full sm:w-2/3 md:w-1/3 h-full bg-slate-100 dark:bg-gray-800 shadow-xl z-50 transform transition-transform duration-300 ${panelOpen ? "translate-x-0" : "translate-x-full"
                     }`}
+                aria-hidden={!panelOpen}
+                inert={!panelOpen}
             >
-                {activeProjectId && (
-                    <div className="p-10 pt-16 md:pt-12 transition-all duration-300">
+                {panelProject && (
+                    // Fades out together with the slide instead of disappearing at once
+                    <div className={`p-10 pt-16 md:pt-12 transition-opacity ${panelOpen ? "opacity-100 duration-200" : "opacity-0 duration-200"}`}>
                         <div
                             className="flex items-center pb-6 space-x-4 text-md font-medium text-slate-700 dark:text-gray-300 hover:text-slate-400 dark:hover:text-white transition-all duration-300"
                             onClick={handleClose}
@@ -166,40 +229,52 @@ const CategorySelector = () => {
                                 esc
                             </kbd>
                         </div>
-                        <h3 className="text-3xl text-slate-800 dark:text-white font-bold mb-3">
-                            {activeProject.title}
-                        </h3>
+                        {/* Opening, closing or switching project: old rows fade out, new rows stagger in */}
+                        <AnimatePresence mode="wait">
+                        {panelOpen && (
+                        <motion.div
+                            key={panelProject.id}
+                            variants={panelContent}
+                            initial="hidden"
+                            animate="show"
+                            exit="exit"
+                        >
+                        <motion.h3 variants={panelRow} className="text-3xl text-slate-800 dark:text-white font-bold mb-3">
+                            {panelProject.title}
+                        </motion.h3>
 
-                        {activeProjectId && activeProject.tags ? (
-                            <div className="flex flex-wrap justify-start gap-2 mb-4">
-                                {activeProject.tags.map((tag, index) => (
+                        {panelProject.tags ? (
+                            <motion.div variants={panelRow} className="flex flex-wrap justify-start gap-2 mb-4">
+                                {panelProject.tags.map((tag, index) => (
                                     <span
                                         key={index}
                                         className="px-3 py-[4px] text-sm font-semibold text-slate-500 dark:text-white bg-slate-200 dark:bg-gray-700 rounded-xl">
                                         {tag}
                                     </span>
                                 ))}
-                            </div>
+                            </motion.div>
                         ) : null}
 
-                        <p className="text-sm text-slate-800 dark:text-white text-justify">
-                            {activeProject.description}
-                        </p>
+                        <motion.p variants={panelRow} className="text-sm text-slate-800 dark:text-white text-justify">
+                            {panelProject.description}
+                        </motion.p>
 
-                        {activeProjectId && activeProject.team ? (
-                            <div>
+                        {panelProject.team ? (
+                            <motion.div variants={panelRow}>
                                 <div className="border border-slate-300 dark:border-gray-600 mt-4">
                                 </div>
                                 <h3 className="text-xl font-bold mt-4 mb-2">The Team</h3>
                                 <p className="text-sm text-slate-700 dark:text-white rounded-xl">
-                                    {activeProject.team.join(", ")}
+                                    {panelProject.team.join(", ")}
                                 </p>
-                            </div>
+                            </motion.div>
                         ) : null}
 
-                        {linkButtons.filter(({ key }) => activeProject[key]).map(({ key, label, icon }) => (
-                            <a key={key}
-                                href={activeProject[key]}
+                        {linkButtons.filter(({ key }) => panelProject[key]).map(({ key, label, icon }) => (
+                            <motion.a key={key}
+                                variants={panelRow}
+                                className="block"
+                                href={panelProject[key]}
                                 target="_blank"
                                 rel="noopener noreferrer">
                                 <div className="flex flex-row justify-center items-center p-3 mt-6 font-bold w-full bg-slate-200 dark:bg-slate-700 rounded-xl border-2 border-slate-400 dark:border-slate-500 hover:bg-slate-300 dark:hover:bg-bluedefault transition-all duration-200 space-x-4">
@@ -210,8 +285,11 @@ const CategorySelector = () => {
                                         {label}
                                     </p>
                                 </div>
-                            </a>
+                            </motion.a>
                         ))}
+                        </motion.div>
+                        )}
+                        </AnimatePresence>
                     </div>
                 )}
             </div>
@@ -241,34 +319,37 @@ const CategorySelector = () => {
                         </div>
 
                     </motion.div>
-                ) : loading ? (
-                    <div className="flex justify-center items-start h-60 min-h-screen">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-slate-400"></div>
-                    </div>
                 ) : (
+                    // Fixed width on desktop: the masonry grid has no intrinsic width inside the centered flex column
+                    <div className="relative min-h-[400px] w-full md:w-[750px]">
+                    {loading && (
+                        <div className="absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-3 pt-16">
+                            <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-slate-400"></div>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 tabular-nums">
+                                {loadedCount} / {mediaIds.length}
+                            </p>
+                        </div>
+                    )}
+                    {/* The grid is mounted (invisible) while loading so its images/videos actually download */}
+                    {mounted && (
                     <motion.div
-                        key={selectedCategory} // Triggers reanimation when category changes
-                        // Container only fades; each card does its own in-view entry below
+                        key={selectedCategory}
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                        animate={{ opacity: loading ? 0 : 1 }}
                         transition={{ duration: 0.3 }}
-                        // Fixed width on desktop: the masonry grid has no intrinsic width inside the centered flex column
-                        className="min-h-[400px] w-full md:w-[750px]"
+                        aria-busy={loading}
                     >
                         <ResponsiveMasonry
                             columnsCountBreakPoints={{ 350: 1, 750: 2 }}
                         >
                             <Masonry gutter="10px">
                                 {projects.map((project, index) => (
-                                    <motion.div
+                                    <RevealCard
                                         key={project.id}
+                                        ready={!loading}
+                                        delay={(index % 2) * 0.08}
                                         className="relative w-full cursor-pointer"
                                         onClick={() => handleOpen(project.id)}
-                                        // Each card rises slightly and fades in when it scrolls into view
-                                        initial={{ opacity: 0, y: 24 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true, amount: 0.2 }}
-                                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.08 }}
                                     >
                                         <div className="relative flex-1">
                                             {project.video ? (
@@ -279,7 +360,12 @@ const CategorySelector = () => {
                                                     autoPlay
                                                     muted
                                                     loop
+                                                    playsInline
                                                     className="rounded-xl"
+                                                    // already buffered (e.g. from cache) before the listener attached
+                                                    ref={(el) => { if (el && el.readyState >= 2) markLoaded(project.id); }}
+                                                    onLoadedData={() => markLoaded(project.id)}
+                                                    onError={() => markLoaded(project.id)}
                                                 >
                                                     <source src={`/videos/${project.video}`} type="video/mp4" />
                                                     Your browser does not support the video tag.
@@ -293,6 +379,11 @@ const CategorySelector = () => {
                                                     alt={project.title}
                                                     quality={20}
                                                     priority={project.isFeatured}
+                                                    // eager: the grid is hidden until every card has loaded,
+                                                    // so lazy images below the fold would never start
+                                                    loading={project.isFeatured ? undefined : "eager"}
+                                                    onLoad={() => markLoaded(project.id)}
+                                                    onError={() => markLoaded(project.id)}
                                                     layout="responsive" // Makes the image responsive to container width
                                                     width={1000} // Adjust this to fit the general size you want
                                                     height={300} // Adjust this based on the aspect ratio of your images
@@ -321,12 +412,14 @@ const CategorySelector = () => {
                                                 }
                                             </div>
                                         </div>
-                                    </motion.div>
+                                    </RevealCard>
                                 ))}
                             </Masonry>
                         </ResponsiveMasonry>
 
                     </motion.div>
+                    )}
+                    </div>
                 )}
 
             </div>
