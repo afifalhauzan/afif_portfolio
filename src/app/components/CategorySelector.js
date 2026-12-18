@@ -72,6 +72,16 @@ const CategorySelector = () => {
         window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
     }
 
+    // Esc closes the detail panel
+    useEffect(() => {
+        if (!activeProjectId) return;
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") handleClose();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [activeProjectId, selectedCategory]);
+
     const handleOpen = (id) => {
         setActiveProjectId(id);
         window.history.pushState(null, "", `/projects?id=${id}&category=${selectedCategory}`);
