@@ -108,10 +108,31 @@ const CategorySelector = () => {
         }
     }, [selectedCategory]);
 
+    // On mobile the detail panel covers the whole screen, so opening it adds a history entry:
+    // the phone's back button then closes the panel instead of leaving /projects.
+    // On desktop (and when switching between projects) the URL is replaced, not stacked.
+    const pushedPanelEntry = useRef(false);
+    const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+
     const handleClose = () => {
+        if (pushedPanelEntry.current) {
+            window.history.back(); // the popstate listener below closes the panel
+            return;
+        }
         setActiveProjectId(null); // Close sliding tab
-        window.history.pushState(null, "", `/projects?category=${selectedCategory}`);
+        window.history.replaceState(null, "", `/projects?category=${selectedCategory}`);
     }
+
+    // Back/forward: follow the URL (covers the mobile back button)
+    useEffect(() => {
+        const onPopState = () => {
+            const id = new URLSearchParams(window.location.search).get("id");
+            if (!id) pushedPanelEntry.current = false;
+            setActiveProjectId(id ? Number(id) : null);
+        };
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
 
     // Esc closes the detail panel
     useEffect(() => {
@@ -124,8 +145,14 @@ const CategorySelector = () => {
     }, [activeProjectId, selectedCategory]);
 
     const handleOpen = (id) => {
+        const url = `/projects?id=${id}&category=${selectedCategory}`;
+        if (!activeProjectId && isMobile()) {
+            pushedPanelEntry.current = true;
+            window.history.pushState(null, "", url);
+        } else {
+            window.history.replaceState(null, "", url);
+        }
         setActiveProjectId(id);
-        window.history.pushState(null, "", `/projects?id=${id}&category=${selectedCategory}`);
     };
 
     // ✅ Find the active project AFTER state updates
@@ -139,6 +166,7 @@ const CategorySelector = () => {
     // Switch tab: close the panel and write the NEW category to the URL in one step
     // (the pill position follows selectedCategory in the effect above)
     const handleCategoryClick = (category) => {
+        pushedPanelEntry.current = false;
         setActiveProjectId(null);
         setSelectedCategory(category);
         window.history.pushState(null, "", `/projects?category=${category}`);
