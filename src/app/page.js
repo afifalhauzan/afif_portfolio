@@ -131,7 +131,7 @@ export default function Home() {
                   initial="hidden"
                   animate="visible"
                   variants={fadeInUp}
-                  className="mt-8 space-y-[10px] md:space-y-0 md:space-x-0 flex flex-row justify-between md:items-center"
+                  className="mt-8 flex flex-row justify-between items-center"
                 >
                   <m.a
                     href="https://drive.google.com/file/d/12pNiiG4z19KfBIjt9lYj-RY8RFqYZbOt/view?usp=sharing"
@@ -152,7 +152,7 @@ export default function Home() {
                     </div>
                   </m.a>
 
-                  <Link href="/about" className="flex justify-center items-start order-2 mr-3 md:order-1 gap-1 space-x-2 text-blue-600 text-md md:text-lg font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900 rounded-md p-1 -m-1" aria-label="Learn more about me">
+                  <Link href="/about" className="flex justify-center items-center order-2 mr-3 md:order-1 gap-1 space-x-2 text-blue-600 text-md md:text-lg font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900 rounded-md p-1 -m-1" aria-label="Learn more about me">
                     <span>More about me</span>
                     <m.span
                       className="text-xl"
